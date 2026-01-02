@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacerda Pizzaria Ltda - Pizzaria em Guarapuava</title>
+
+  <meta name="description" content="Lacerda Pizzaria em Guarapuava-PR. Pizzas artesanais, sabor autêntico e atendimento acolhedor. Experiência completa em sabores.">
+
+  <link rel="icon" type="image/png" href="https://i.postimg.cc/brnLbhVc/Logo-G-removebg-preview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+      :root{
+          --bg-color:#050608;
+          --secondary-bg:#0b0d12;
+          --card-bg:#151823;
+          --primary-color:#e63946;
+          --primary-color-soft:rgba(230,57,70,0.18);
+          --text-color:#f5f5f5;
+          --secondary-text:#c5c5c5;
+          --accent:#ffb703;
+      }
+
+      *{margin:0;padding:0;box-sizing:border-box;}
+      body{
+          font-family:'Montserrat',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+          background-color:var(--bg-color);
+          color:var(--text-color);
+          line-height:1.6;
+      }
+      a{text-decoration:none;color:inherit;}
+      img{max-width:100%;display:block;}
+
+      header,main,footer,section{width:100%;}
+
+      .header{
+          background:rgba(16,16,16,0.85);
+          backdrop-filter:blur(10px);
+          position:fixed;width:100%;top:0;z-index:1000;
+          padding:1rem 0;border-bottom:1px solid var(--card-bg);
+      }
+
+      .navbar{display:flex;justify-content:space-between;align-items:center;}
+      .logo{font-size:2rem;font-weight:900;}
+      .logo .highlight-dot{color:var(--primary-color);}
+
+      .nav-links{
+          list-style:none;display:flex;gap:1.5rem;align-items:center;
+      }
+
+      .nav-links li a{
+          text-transform:uppercase;font-size:.9rem;letter-spacing:.08em;
+          color:var(--secondary-text);position:relative;
+      }
+
+      .nav-links li a::after{
+          content:'';position:absolute;left:0;bottom:-.4rem;width:0;height:2px;
+          background:var(--primary-color);transition:.3s;
+      }
+
+      .nav-links li a:hover{color:var(--text-color);}
+      .nav-links li a:hover::after{width:100%;}
+
+      .container{max-width:1200px;margin:auto;padding:0 2rem;}
+
+      h1,h2,h3{font-weight:700;margin-bottom:1rem;}
+      h2{
+          font-size:2.8rem;text-align:center;margin-bottom:3rem;
+          text-transform:uppercase;letter-spacing:2px;
+      }
+      h2 .highlight{color:var(--primary-color);}
+
+      section{padding:6rem 0;}
+
+      .btn{
+          display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+          padding:.9rem 2.2rem;border-radius:999px;border:none;cursor:pointer;
+          background:linear-gradient(135deg,var(--primary-color),#ff6b6b);
+          color:#fff;font-weight:700;text-transform:uppercase;
+          letter-spacing:.08em;font-size:.9rem;
+          box-shadow:0 10px 25px rgba(230,57,70,0.35);
+          transition:.2s;
+      }
+
+      .btn:hover{
+          transform:translateY(-2px);
+          box-shadow:0 14px 35px rgba(230,57,70,0.45);
+      }
+
+      main{padding-top:5rem;}
+
+      #home{
+          min-height:100vh;display:flex;justify-content:center;align-items:center;
+          text-align:center;
+          background:
+            linear-gradient(rgba(16,16,16,.55),rgba(16,16,16,.90)),
+            url('https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg')
+            no-repeat center center/cover;
+      }
+
+      .hero-content h1{
+          font-size:3.4rem;font-weight:900;text-transform:uppercase;margin-bottom:1rem;
+      }
+      .hero-content h1 .highlight{color:var(--primary-color);}
+      .hero-content p{
+          font-size:1.25rem;max-width:780px;margin:0 auto 2.5rem;color:var(--secondary-text);
+      }
+
+      #servicos{background:var(--secondary-bg);}
+      .services-grid{
+          display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2rem;
+      }
+
+      .service-card{
+          background:radial-gradient(circle at top,var(--primary-color-soft) 0,rgba(10,10,15,1) 52%);
+          border-radius:1.5rem;padding:2rem;border:1px solid rgba(255,255,255,0.06);
+          box-shadow:0 18px 45px rgba(0,0,0,0.65);position:relative;overflow:hidden;
+      }
+
+      .service-card .icon{
+          width:3.2rem;height:3.2rem;border-radius:1rem;background:rgba(0,0,0,0.55);
+          display:flex;align-items:center;justify-content:center;margin-bottom:1.4rem;
+      }
+      .service-card .icon i{font-size:1.5rem;color:var(--primary-color);}
+      .service-card h3{font-size:1.3rem;margin-bottom:.75rem;}
+      .service-card p{color:var(--secondary-text);font-size:.98rem;}
+
+      #portfolio{
+          background:radial-gradient(circle at top,var(--primary-color-soft) 0,rgba(7,8,12,1) 55%);
+      }
+      .portfolio-grid{
+          display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;
+      }
+
+      .portfolio-item{
+          position:relative;border-radius:1.4rem;overflow:hidden;
+          box-shadow:0 18px 45px rgba(0,0,0,0.7);
+      }
+
+      .portfolio-item img{
+          width:100%;height:100%;object-fit:cover;transition:transform .4s ease;
+      }
+
+      .portfolio-overlay{
+          position:absolute;inset:0;
+          background:linear-gradient(135deg,rgba(5,5,10,.92),rgba(10,10,18,.7));
+          display:flex;flex-direction:column;justify-content:flex-end;
+          padding:1.6rem;opacity:0;transition:.35s ease;
+      }
+
+      .portfolio-item:hover img{transform:scale(1.05);}
+      .portfolio-item:hover .portfolio-overlay{opacity:1;}
+
+      #contato{
+          background:linear-gradient(135deg,#050608,#0c1018 55%,#101522);
+      }
+
+      .contact-wrapper{
+          display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
+          gap:3rem;align-items:flex-start;
+      }
+
+      .contact-text h3{font-size:1.6rem;margin-bottom:1rem;}
+      .contact-text p{color:var(--secondary-text);margin-bottom:1.5rem;}
+      .contact-info-line{
+          display:flex;align-items:center;gap:.8rem;margin-bottom:.8rem;color:var(--secondary-text);
+      }
+      .contact-info-line i{color:var(--primary-color);}
+
+      .contact-form{
+          background:rgba(5,6,12,0.9);border-radius:1.5rem;padding:2rem;
+          border:1px solid rgba(255,255,255,0.06);
+          box-shadow:0 18px 45px rgba(0,0,0,0.7);
+      }
+
+      .contact-form .form-group{margin-bottom:1.3rem;}
+
+      .contact-form input,
+      .contact-form textarea{
+          width:100%;padding:.9rem 1rem;border-radius:.9rem;
+          border:1px solid rgba(255,255,255,0.1);
+          background:rgba(10,10,18,0.95);color:var(--text-color);
+          font-family:inherit;font-size:.95rem;
+      }
+
+      .contact-form input:focus,
+      .contact-form textarea:focus{
+          outline:none;border-color:var(--primary-color);
+          box-shadow:0 0 0 1px rgba(230,57,70,0.45);
+      }
+
+      .contact-form textarea{
+          min-height:140px;resize:vertical;
+      }
+
+      .footer{
+          background:#050608;padding:2.8rem 0 2rem;
+          border-top:1px solid rgba(255,255,255,0.05);
+      }
+
+      .footer-content{text-align:center;}
+      .footer-logo{font-size:2rem;font-weight:900;margin-bottom:1rem;}
+      .footer-logo span{color:var(--primary-color);}
+      .footer-info{
+          margin-top:2rem;border-top:1px solid #333;padding-top:2rem;
+      }
+      .footer-info p{
+          margin-bottom:.75rem;font-size:.95rem;color:#d1d1d1;
+      }
+      .copyright{
+          margin-top:1.8rem;font-size:.85rem;color:#777;
+      }
+
+      @media(max-width:900px){
+          .contact-wrapper{grid-template-columns:1fr;}
+      }
+      @media(max-width:768px){
+          h1{font-size:2.4rem;}
+          header .container{padding:0 1.2rem;}
+          .container{padding:0 1.4rem;}
+      }
+      @media(max-width:480px){
+          .hero-content h1{font-size:2rem;}
+      }
+  </style>
+</head>
+<body>
+
+<header class="header">
+    <div class="container navbar">
+        <a href="#home" class="logo">LPZ<span class="highlight-dot">.</span></a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#servicos">Serviços</a></li>
+                <li><a href="#portfolio">Portfólio</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<section id="home">
+    <div class="hero-content">
+        <h1>Pizzas <span class="highlight">Com</span> Sabor <span class="highlight">De Verdade</span>.</h1>
+        <p>
+            A Lacerda Pizzaria oferece pizzas artesanais preparadas com ingredientes selecionados,
+            garantindo sabor, qualidade e uma experiência única para você e sua família.
+        </p>
+        <a href="#contato" class="btn">Fazer Pedido</a>
+    </div>
+</section>
+
+<section id="servicos">
+    <div class="container">
+        <h2>Nossos <span class="highlight">Serviços</span></h2>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-pizza-slice"></i></div>
+                <h3>Pizzas Artesanais</h3>
+                <p>Receitas únicas preparadas com ingredientes selecionados e massa especial da casa.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <h3>Atendimento Acolhedor</h3>
+                <p>Ambiente familiar e equipe dedicada a proporcionar uma excelente experiência.</p>
+            </div>
+
+            <div class="service-card">
+                <div class="icon"><i class="fas fa-truck"></i></div>
+                <h3>Delivery & Retirada</h3>
+                <p>Entrega rápida e eficiente, ou opção de retirada no balcão.</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="portfolio">
+    <div class="container">
+        <h2>Nossas <span class="highlight">Especialidades</span></h2>
+
+        <div class="portfolio-grid">
+
+            <div class="portfolio-item">
+                <img src="https://i.postimg.cc/vZsrwD0k/branding.jpg">
+                <div class="portfolio-overlay">
+                    <h3>Pizzas Especiais</h3>
+                    <p>Combinações exclusivas para os paladares mais exigentes.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://i.postimg.cc/ZRG9PD2m/que-e-planejamento-est.jpg">
+                <div class="portfolio-overlay">
+                    <h3>Sabores Tradicionais</h3>
+                    <p>Clássicos perfeitos para qualquer ocasião.</p>
+                </div>
+            </div>
+
+            <div class="portfolio-item">
+                <img src="https://i.postimg.cc/yYFRjs7Q/ximagem-varejo-o-guia-completo-de...ias-para-o-marketing-de-varejo-jpg-pagespeed-ic-8Gp-Wxv-U8.jpg">
+                <div class="portfolio-overlay">
+                    <h3>Qualidade Garantida</h3>
+                    <p>Ingredientes frescos e preparo cuidadoso em cada pedido.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section id="contato">
+    <div class="container">
+        <h2>Fale <span class="highlight">Conosco</span></h2>
+        <div class="contact-wrapper">
+            <div class="contact-text">
+                <h3>Converse com a Lacerda Pizzaria</h3>
+                <p>
+                    Preencha o formulário ao lado para realizar pedidos, tirar dúvidas
+                    ou solicitar informações sobre nossos sabores e serviços.
+                </p>
+
+                <div class="contact-info-line">
+                    <i class="fas fa-location-dot"></i>
+                    <span>Guarapuava - PR • Pizzaria</span>
+                </div>
+                <div class="contact-info-line">
+                    <i class="fas fa-envelope"></i>
+                    <span>Atendimento via canais oficiais da pizzaria.</span>
+                </div>
+            </div>
+
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-group">
+                    <input type="text" name="name" placeholder="Nome Completo" required>
+                </div>
+
+                <div class="form-group">
+                    <input type="email" name="email" placeholder="Seu E-mail" required>
+                </div>
+
+                <div class="form-group">
+                    <textarea name="message" placeholder="Como podemos ajudar você?" required></textarea>
+                </div>
+
+                <button type="submit" class="btn">Enviar Mensagem</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-content">
+            <div class="footer-logo">LACERDA PIZZARIA</div>
+            <p>Pizzas artesanais para todos os momentos.</p>
+
+            <div class="footer-info">
+                <p><strong>RAZÃO SOCIAL:</strong> Lacerda Pizzaria Ltda</p>
+                <p><strong>CNPJ:</strong> 46.361.771/0002-96</p>
+                <p><strong>ENDEREÇO:</strong> Av Vereador Serafim Ribas, 2882, Sala 54 – Boqueirao, Guarapuava-PR. CEP: 85023-500</p>
+            </div>
+        </div>
+
+        <div class="copyright">
+            <p>&copy; 2025 Lacerda Pizzaria Ltda. Todos os direitos reservados.</p>
+        </div>
+
+    </div>
+</footer>
+
+</body>
+</html>
